@@ -20,7 +20,7 @@
 
   /* Accents, straight from the in-game palette */
   --terracotta: #e2703a;
-  --terracotta-deep: #c4541f;
+  --terracotta-deep: #97390c;
   --teal: #2f7d76;
   --teal-deep: #1f5c57;
   --plum: #59304a;
@@ -31,9 +31,9 @@
   --shadow-lg: 0 28px 64px rgba(36, 26, 20, 0.16);
 
   --r-sm: 12px;
-  --r-md: 20px;
-  --r-lg: 28px;
-  --r-xl: 40px;
+  --r-md: 14px;
+  --r-lg: 14px;
+  --r-xl: 18px;
 
   --max: 1160px;
   --gutter: clamp(20px, 5vw, 48px);
@@ -149,7 +149,7 @@ p { margin: 0; }
 .btn:hover { transform: translateY(-1px); }
 
 .btn-primary {
-  background: var(--terracotta);
+  background: var(--terracotta-deep);
   color: #fff;
   box-shadow: 0 8px 20px rgba(226, 112, 58, 0.28);
 }
@@ -175,16 +175,9 @@ p { margin: 0; }
 }
 
 .eyebrow {
-  display: inline-block;
-  font-size: 0.76rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--terracotta-deep);
-  background: rgba(226, 112, 58, 0.12);
-  padding: 6px 14px;
-  border-radius: 999px;
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .hero p.lead {
@@ -202,88 +195,24 @@ p { margin: 0; }
   margin-top: 32px;
 }
 
-.hero-stats {
-  display: flex;
-  gap: 32px;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-  flex-wrap: wrap;
-}
+.hero-facts { margin-top: 28px; color: var(--ink-soft); max-width: 46ch; }
+.price-note { margin-top: 26px; font-weight: 700; }
+.price-note + .hero-actions { margin-top: 16px; }
 
-.stat b {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 2rem;
-  line-height: 1;
-  color: var(--terracotta-deep);
-}
-
-.stat span {
-  font-size: 0.84rem;
-  color: var(--ink-soft);
-  display: block;
-  margin-top: 6px;
-  max-width: 16ch;
-}
-
-/* Phone frame — the screenshots are the product shot, so they get a real
-   device bezel rather than sitting loose on the page. */
-.phone {
-  position: relative;
-  margin: 0 auto;
-  width: min(300px, 78vw);
-  padding: 10px;
-  background: linear-gradient(160deg, #2b2118, #17110c);
-  border-radius: 44px;
-  box-shadow: var(--shadow-lg);
-}
-
-/* A 9:19.5 screenshot at full height is taller than the copy beside it, which
-   pushed the headline down the page and left a band of empty paper above it.
-   Showing the top two-thirds reads as a device peek and keeps the row balanced. */
-.phone img {
-  border-radius: 34px;
-  display: block;
-  width: 100%;
-  height: clamp(380px, 52vh, 520px);
+/* Bildschirmfotos: gerade, ohne Geräterahmen, ohne Schatten, ohne Überlappung.
+   Der Ausschnitt lässt die Statusleiste weg und hält die Zeilen niedrig. */
+.shot {
+  width: min(300px, 100%);
+  height: auto;
+  aspect-ratio: 56 / 92;
   object-fit: cover;
-  object-position: top center;
+  object-position: 50% 30%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }
 
-.phone-tall img { height: clamp(420px, 58vh, 580px); }
-
-/* The drawn notch only lines up when the crop is top-anchored and the
-   screenshot's own status bar is visible — as in the hero. Feature shots are
-   centre-cropped, so it would float over game content instead. */
-.feature .phone::after { display: none; }
-
-.phone::after {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 84px;
-  height: 22px;
-  background: #17110c;
-  border-radius: 999px;
-}
-
-.hero-stage { position: relative; }
-
-/* Negative insets put this decorative glow outside the container, and an
-   absolutely positioned box still counts toward scrollWidth — so on narrow
-   screens it alone gave the document a horizontal scroll. Kept inside the
-   bounds; the gradient is widened so it still reads as a glow. */
-.hero-stage .blob {
-  position: absolute;
-  inset: 4% 0 8% 0;
-  background: radial-gradient(ellipse 130% 80% at 50% 42%, rgba(47, 125, 118, 0.22), transparent 68%);
-  filter: blur(8px);
-  z-index: -1;
-  pointer-events: none;
-}
+.hero-stage .shot { width: min(340px, 100%); aspect-ratio: 560 / 1137; object-position: bottom; margin: 0 auto; }
+.shot-rush { object-position: bottom; }
 
 /* ---------- Sections ---------- */
 
@@ -307,16 +236,6 @@ p { margin: 0; }
 .feature-media {
   display: flex;
   justify-content: center;
-}
-
-/* Shorter than the hero device, so a two-paragraph column does not sit in the
-   middle of a 540px row with empty paper above and below it. Centred crop
-   rather than top-anchored: in the rush shot the queue, the grill and the
-   ingredient bar are all in the lower two-thirds, and a top crop showed mostly
-   skyline. */
-.feature .phone img {
-  height: clamp(320px, 42vh, 400px);
-  object-position: center;
 }
 
 .feature-copy h3 { margin-bottom: 14px; }
@@ -345,30 +264,31 @@ p { margin: 0; }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(32px, 6vw, 80px);
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 26px;
-  box-shadow: var(--shadow-sm);
-}
-
-.card h3 { margin-bottom: 10px; font-size: 1.15rem; }
-.card p { color: var(--ink-soft); font-size: 0.97rem; }
-
-.card-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
+.grid .card {
   display: grid;
-  place-items: center;
-  font-size: 1.3rem;
-  margin-bottom: 16px;
-  background: rgba(226, 112, 58, 0.14);
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0 18px;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+}
+
+.grid .card h3 { margin-bottom: 8px; font-size: 1.2rem; }
+.grid .card p { grid-column: 2; color: var(--ink-soft); font-size: 0.97rem; }
+
+.card-icon { grid-row: span 2; color: var(--terracotta-deep); }
+.card-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* City cards — art with a real scrim so the label is readable */
@@ -378,7 +298,7 @@ p { margin: 0; }
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
+  margin: 0;
   aspect-ratio: 16 / 10;
 }
 
@@ -387,7 +307,7 @@ p { margin: 0; }
 .city figcaption {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 22px;
+  padding: 56px 22px 18px;
   /* The old sheet had no scrim at all, so white text landed on pale stucco. */
   background: linear-gradient(to top, rgba(23, 17, 12, 0.88), rgba(23, 17, 12, 0.55) 55%, transparent);
   color: #fff6ea;
@@ -395,19 +315,17 @@ p { margin: 0; }
 
 .city figcaption b {
   display: block;
-  font-size: 0.74rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mustard);
-  margin-bottom: 4px;
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  line-height: 1.2;
 }
 
-.city figcaption span { font-family: Georgia, serif; font-size: 1.25rem; }
+.city figcaption span { font-size: 1rem; }
 
 /* ---------- CTA ---------- */
 
 .cta {
-  background: linear-gradient(150deg, var(--plum), #2c1a2a);
+  background: var(--plum);
   color: #fdf3e6;
   border-radius: var(--r-xl);
   padding: clamp(36px, 6vw, 64px);
@@ -445,6 +363,9 @@ p { margin: 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
 .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+.site-footer .minh-studio { flex-basis: 100%; }
+.minh-studio > a:first-child { display: table !important; margin: 0 auto; }
+.minh-studio > a + a, .minh-studio > a + a + a { text-decoration: underline; }
 
 /* ---------- Content pages (tips / support / privacy) ---------- */
 
@@ -479,7 +400,7 @@ p { margin: 0; }
   border-radius: 10px;
   display: grid;
   place-items: center;
-  background: var(--terracotta);
+  background: var(--terracotta-deep);
   color: #fff;
   font-weight: 800;
   font-size: 0.95rem;
@@ -488,19 +409,10 @@ p { margin: 0; }
 .tip h3 { margin-bottom: 8px; }
 .tip p { color: var(--ink-soft); font-size: 0.97rem; }
 
-/* ---------- Reveal ---------- */
-
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-
-.reveal.is-visible { opacity: 1; transform: none; }
+/* ---------- Motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
   .btn:hover { transform: none; }
 }
 
@@ -508,10 +420,9 @@ p { margin: 0; }
 
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; text-align: left; }
-  .hero-stage { order: -1; }
   .feature { grid-template-columns: 1fr; }
   .feature:nth-child(even) .feature-media { order: 0; }
-  .cities { grid-template-columns: 1fr; }
+  .cities, .grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 620px) {
@@ -531,9 +442,6 @@ p { margin: 0; }
   .site-nav { gap: 0; width: 100%; justify-content: center; }
   .site-nav a { padding: 8px 12px; font-size: 0.86rem; }
   .brand span { display: none; }
-
-  .hero-stats { gap: 20px 26px; }
-  .stat b { font-size: 1.7rem; }
 
   h1 { font-size: clamp(2.1rem, 8.5vw, 3rem); }
 }
@@ -664,7 +572,7 @@ p { margin: 0; }
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: var(--terracotta);
+  background: var(--terracotta-deep);
   color: #fff;
   font-weight: 800;
   font-size: 0.95rem;
@@ -712,7 +620,7 @@ p { margin: 0; }
   border: 1px solid transparent;
 }
 
-.button-primary { background: var(--terracotta); color: #fff; }
+.button-primary { background: var(--terracotta-deep); color: #fff; }
 .button-primary:hover { background: var(--terracotta-deep); }
 .button-secondary { border-color: var(--line); color: var(--ink); }
 .button-secondary:hover { background: rgba(36, 26, 20, 0.05); }
@@ -720,7 +628,7 @@ p { margin: 0; }
 .appstore-badge img { height: 52px; width: auto; }
 
 .cta-band {
-  background: linear-gradient(150deg, var(--plum), #2c1a2a);
+  background: var(--plum);
   color: #fdf3e6;
   border-radius: var(--r-xl);
   padding: clamp(32px, 5vw, 56px);
@@ -731,7 +639,7 @@ p { margin: 0; }
 }
 
 .cta-band h2 { margin-bottom: 8px; }
-.cta-band .eyebrow { background: rgba(253, 243, 230, 0.14); color: var(--mustard); }
+.cta-band .eyebrow { color: var(--mustard); }
 .cta-band .button-secondary { color: #fdf3e6; border-color: rgba(253, 243, 230, 0.32); }
 .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
